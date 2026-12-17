@@ -9,7 +9,8 @@ json-repair
 evaluate
 seqeval
 openai-harmony
-kernels
+# kernels: newer releases break the import of transformers 5.8
+kernels~=0.12.0
 gptqmodel
 guidance
 bitsandbytes~=0.49.2

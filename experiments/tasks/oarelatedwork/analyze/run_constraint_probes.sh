@@ -12,10 +12,8 @@ cd "$(dirname "$0")"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 PAIR_GPUS="${PAIR_GPUS:-0,1 2,3}"   # two comma-separated GPU pairs, one per Llama-3.3-70B shard
 WORKER_GPUS="${WORKER_GPUS:-4 5 6}"   # single GPUs for the queue of the other models
-FG_LOG=../../factsgroundingpublic/analyze/probe_runs_main.log
 mkdir -p probe_runs
 rm -f probe_runs/*
-while [ -f "$FG_LOG" ] && ! grep -q "^done" "$FG_LOG"; do sleep 60; done
 
 wait_free() { # wait until all given GPUs use < 2 GB
   while true; do

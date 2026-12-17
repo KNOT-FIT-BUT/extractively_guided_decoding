@@ -105,7 +105,7 @@ Launch scripts (start them from this directory; all jobs resume from `probe_runs
 |---|---|
 | `run_constraint_probes.sh` | fresh start: clears `probe_runs/`, runs the 70B model as two shards on two GPU pairs and the other models from a queue on single GPUs |
 | `dispatch.sh "<pids>"` | starts the single-GPU jobs on whichever GPU of `GPUS` is free; optionally waits for the given PIDs |
-| `retry_failed.sh` | re-runs jobs that exit with an error, up to `MAX_RETRIES` times |
+| `retry_failed.sh` | re-runs the shards listed in its `ALL_JOBS` (Llama-3.3-70B, Olmo-3.1-32B, Llama-3.2-3B) until they finish, up to `MAX_RETRIES` times; edit `ALL_JOBS` for other models |
 
 GPU indices come from environment variables: `GPUS` (default `0 1 2 3 4 5 6`) for
 `dispatch.sh` and `retry_failed.sh`; `PAIR_GPUS` (default `0,1 2,3`) and `WORKER_GPUS`

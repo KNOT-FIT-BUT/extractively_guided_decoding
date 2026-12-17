@@ -7,7 +7,7 @@ Decoding column, bootstrap CIs, paired tests with Holm–Bonferroni, half-up rou
 FactsGrounding.
 
 ```bash
-cd factsgroundingpublic/analyze
+cd experiments/tasks/factsgroundingpublic/analyze
 python make_tables.py     # numpy only; a few minutes
 python by_category.py     # per domain and task type
 ```

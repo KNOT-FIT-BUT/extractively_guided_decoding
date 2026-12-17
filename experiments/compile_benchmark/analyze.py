@@ -78,7 +78,7 @@ scaling_fit.csv/.md   ordinary least squares y = a + b * bytes per (model, subse
                    gives the long texts high leverage and inflates R^2; do not quote it as the main fit).
                    Metrics that do not depend on the text (vocabulary stages of total.jsonl) are not fitted.
                    The Markdown shows the long subset (no_longer_than_32k); if not yet available, whatever is.
-scaling_quintiles.csv/.md   per (model, subset): texts split into 5 groups by byte-length quintile
+scaling_quintiles.csv       per (model, subset): texts split into 5 groups by byte-length quintile
                    (numpy quantile edges at 0, .2, ..., 1; ties go to the lower group), for each group
                    the byte range, n, and the median of every metric (ms / µs / MiB as above).
 fig_compile_time.{pdf,png}  (a) compile time vs text bytes; one panel per model; colours = methods

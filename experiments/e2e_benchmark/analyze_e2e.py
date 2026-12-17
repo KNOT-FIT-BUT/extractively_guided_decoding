@@ -13,14 +13,15 @@ Fixed mode: an example enters a pair only if both runs produced exactly N tokens
 Outputs (in --out):
   overhead.csv / .md / .tex          per model, subset, mode, pair, metric: n, medians of both sides, mean ratio
                                      with bootstrap 95% CI (resampling examples), median ratio with CI, geometric mean
-  overhead_by_quintile.csv / .md / .tex   the same per byte-length quintile (total_s, tpot_s, ttft_s)
+  overhead_by_quintile.csv / .md / .tex   the same per byte-length quintile (tpot_s, step_s, ttft_s, total_s)
   memory_delta.*                     peak GPU / RSS memory above the start of the run: additive differences (MiB)
   guidance_healing.*                 how often token healing differs within the Guidance pair
   natural mode: total_s and gen_s are not reported as overheads (output lengths differ)
   across_models.csv / .md / .tex     geometric mean over models of the per-model geometric-mean ratios (headline)
                                      and of the per-model mean ratios
-  absolute.csv / .md                 per backend medians (incl. build_s, constraint_s, n_tokens, forward_calls)
-  overhead_vs_length_<subset>_<mode>.png   per-example ratio vs input length (needs matplotlib)
+  absolute.csv / .md / .tex          per backend medians (incl. build_s, constraint_s, n_tokens, forward_calls)
+  table_headline_e2e.csv / .md / .tex   compact headline tables (ratios and absolute medians)
+  overhead_vs_length_<subset>_<mode>_<metric>.png   per-example ratio vs input length (needs matplotlib)
 
   python analyze_e2e.py [--results results] [--out analysis]
 """

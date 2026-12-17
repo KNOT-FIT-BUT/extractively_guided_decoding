@@ -20,7 +20,7 @@ in characters as context_length.py / table_context_length.md), and for all examp
     c_hit3_not_whole_pct  Hit>=3 by a prediction that is not the whole text
     c_whole_share_of_hit3 % of the Hit>=3 hits that are whole-text copies (pooled over models)
 
-    python whole_copy_window.py   # writes whole_copy_window.csv (log: whole_copy_window.log)
+    python whole_copy_window.py   # writes whole_copy_window.csv and prints a report
 """
 import csv
 import unicodedata

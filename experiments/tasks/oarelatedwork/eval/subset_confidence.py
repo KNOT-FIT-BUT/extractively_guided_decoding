@@ -43,7 +43,7 @@ def load_scores(results_path: Path, positive_labels: set[str], empty_score: floa
     Loads judge results and computes per-sample score.
 
     Score of a sample is the ratio of statements whose classification is in positive_labels. Statements without
-    classification count in the denominator (same as the original convert_results.py).
+    classification count in the denominator.
 
     Judge errors are: api_error (request failed), unparsable (content is not JSON with statements), truncated
     (generation hit max tokens, typically degenerate repetition, so only part of the statements is present).
@@ -54,7 +54,7 @@ def load_scores(results_path: Path, positive_labels: set[str], empty_score: floa
     :param judge_errors: how to treat judge errors:
         skip - leave the sample out
         zero - score 0
-        partial - score whatever was parsed (what the original convert_results.py does); errors without any
+        partial - score whatever was parsed; errors without any
             parsed content are skipped
     :return: list of custom ids, numpy array of scores, and dict mapping status -> list of custom ids
     """
@@ -217,8 +217,7 @@ def main():
                         help="Score for samples with no statements, or 'skip' to drop them.")
     parser.add_argument("--judge-errors", choices=["skip", "zero", "partial"], default="skip",
                         help="How to score samples where the judge failed (API error, unparsable, truncated output): "
-                             "skip them, score them 0, or score the partially parsed statements as the original "
-                             "convert_results.py does.")
+                             "skip them, score them 0, or score the partially parsed statements.")
     parser.add_argument("--target-margin", type=float, default=None,
                         help="Desired CI half-width (e.g. 0.01); reports the minimal number of samples to reach it.")
     parser.add_argument("--no-plot", action="store_true")

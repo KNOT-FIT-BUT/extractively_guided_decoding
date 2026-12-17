@@ -24,8 +24,9 @@ that configuration. The per-example outputs are written to
 
 Example (whole grid):
 
+    mkdir -p evaluation_Llama-3.3-70B-Instruct
     ./run.py meta-llama/Llama-3.3-70B-Instruct \
-        > evaluation_Llama-3.3-70B-Instruct.csv
+        > evaluation_Llama-3.3-70B-Instruct/all.csv
 """
 import argparse
 import csv

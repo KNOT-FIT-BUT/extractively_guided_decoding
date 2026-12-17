@@ -24,7 +24,7 @@ reachable, and no prediction that does not start and end on token boundaries.
 
 Run with the project environment (needs transformers and the package):
     python anchor_reachability.py
-Writes anchor_reachability.csv; report on stdout (saved as anchor_reachability.log).
+Writes anchor_reachability.csv and prints a report to stdout.
 """
 import csv
 import os
@@ -41,7 +41,7 @@ import make_tables as mt  # noqa: E402
 from extractivelyguidedgeneration.tokens import vocab_token_to_bytes  # noqa: E402
 from extractivelyguidedgeneration.utils import bytes_to_unicode  # noqa: E402
 
-# Hugging Face hub caches searched for the tokenizers; more can be given in EGD_HF_HUB_CACHES (os.pathsep-separated)
+# Hugging Face hub caches searched for the tokenizers; EGD_HF_HUB_CACHES (os.pathsep-separated) replaces the default
 HUB_CACHES = [Path(p) for p in os.environ.get("EGD_HF_HUB_CACHES", str(Path.home() / ".cache/huggingface/hub")).split(os.pathsep)]
 HF_ID = {  # results dir -> Hugging Face id (as misalignment_evidence.py)
     "Qwen_Qwen2.5-0.5B-Instruct": "Qwen/Qwen2.5-0.5B-Instruct",

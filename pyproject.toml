@@ -19,7 +19,7 @@ keywords = ["llm", "language models", "extractively guided decoding", "AI", "NLP
 analysis = ["stanza>=1.10"]
 
 [project.urls]
-Repository = "https://github.com/mdocekal/extractively_guided_decoding"
+Repository = "https://github.com/KNOT-FIT-BUT/extractively_guided_decoding"
 
 [project.scripts]
 extractivelyguidedgeneration = "extractivelyguidedgeneration.__main__:main"

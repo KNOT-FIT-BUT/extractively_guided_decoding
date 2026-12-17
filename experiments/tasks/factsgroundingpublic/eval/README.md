@@ -23,20 +23,20 @@ Run every step for both judges (shown for `gpt-oss-20b`).
 
 ```bash
 # 0. responses to judge: configurations 0 2 4 5 8 9 16 of ../run.py
-cd ../results && python merge.py --config 0 2 4 5 8 9 16 > ../eval/merged_0_2_4_5_8_9_16.jsonl && cd ../eval
+cd ../results && python merge.py --config 0 2 4 5 8 9 16 > merged_0_2_4_5_8_9_16.jsonl && cd ../eval
 
 # 1. baseline responses of the judge
 cd judge_responses/gpt-oss-20b && ./create_batch.sh && ./send_to_api.sh && cd ../..
 
 # 2. quality step
 cd quality/gpt-oss-20b
-python make_input.py --merged_file ../../merged_0_2_4_5_8_9_16.jsonl \
+python make_input.py --merged_file ../../../results/merged_0_2_4_5_8_9_16.jsonl \
     --api_results ../../judge_responses/gpt-oss-20b/api_results.jsonl
 ./create_batch.sh && ./send_to_api.sh && cd ../..
 
 # 3. grounding step for the responses that passed the quality step
 cd grounding
-python filter_quality.py --merged_file ../merged_0_2_4_5_8_9_16.jsonl \
+python filter_quality.py --merged_file ../../results/merged_0_2_4_5_8_9_16.jsonl \
     --quality_results gpt-oss-20b=../quality/gpt-oss-20b/api_results.jsonl \
                       gemma-4-31B-it-AWQ=../quality/gemma-4-31B-it-AWQ/api_results.jsonl \
     --output_file filtered_quality_passed.jsonl
@@ -44,7 +44,7 @@ cd gpt-oss-20b && python make_input.py --filtered_file ../filtered_quality_passe
     && ./create_batch.sh && ./send_to_api.sh && cd ..
 
 # 4. scores (evaluation.csv is read by ../../analyze/make_tables.py)
-python evaluate.py --merged_file ../merged_0_2_4_5_8_9_16.jsonl \
+python evaluate.py --merged_file ../../results/merged_0_2_4_5_8_9_16.jsonl \
     --quality_results gpt-oss-20b=../quality/gpt-oss-20b/api_results.jsonl \
                       gemma-4-31B-it-AWQ=../quality/gemma-4-31B-it-AWQ/api_results.jsonl \
     --grounding_results gpt-oss-20b=gpt-oss-20b/api_results.jsonl \

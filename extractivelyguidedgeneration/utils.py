@@ -56,10 +56,10 @@ def bytes_to_unicode():
 # names are needed in trigger.py and process_output.py, and a single typo spread
 # over three modules is the failure mode this avoids.
 #
-# CONFIRM THESE IDS against the checkpoints you actually pull -- every dispatch in
-# this package is an exact-string match on ``model``/``tokenizer.name_or_path``,
-# and turn_off_chat_template_reasoning_variables raises on an unknown name, so a
-# wrong id fails loudly at start-up rather than silently mid-grid.
+# Every dispatch in this package is an exact-string match on
+# ``model``/``tokenizer.name_or_path``, and turn_off_chat_template_reasoning_variables
+# raises on an unknown name, so a wrong id fails loudly at start-up rather than
+# silently mid-grid.
 OLMO3_NO_REASONING_MODELS = frozenset({
     "allenai/Olmo-3.1-32B-Instruct",
     "allenai/Olmo-3.1-7B-Instruct",

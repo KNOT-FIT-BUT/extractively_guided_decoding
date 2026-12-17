@@ -17,7 +17,7 @@ by about five words on each side (prompt in
 
 | subset | text |
 |---|---|
-| `paragraph` | a single paragraph |
+| `paragraphs` | a single paragraph |
 | `no_longer_than_32k` | a document of at most 32,000 characters |
 
 ## Outputs
@@ -41,7 +41,8 @@ by about five words on each side (prompt in
 Run from this directory. Dependencies are numpy (and matplotlib for the plots);
 `whole_copy_table.py` needs only the standard library; `anchor_reachability.py` needs the
 project environment (`transformers` and the package) and the six tokenizers in the Hugging
-Face cache (extra cache directories in `EGD_HF_HUB_CACHES`, separated by `os.pathsep`).
+Face cache (`~/.cache/huggingface/hub`; `EGD_HF_HUB_CACHES` replaces it with a list of cache directories
+separated by `os.pathsep`).
 
     python make_tables.py              # 1M test resamples per subset; tens of minutes
     python length_analysis.py && python plot_length.py

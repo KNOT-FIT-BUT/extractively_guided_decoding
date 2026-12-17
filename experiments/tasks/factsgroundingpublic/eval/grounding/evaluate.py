@@ -17,8 +17,8 @@ For every record in the merged predictions file it recomputes:
     grounding judges answered for that record (see parse_grounding.py).
 
 It then groups records by (model, decoding configuration - parsed out of
-config_id) and writes one aggregated row per group to a CSV, in the spirit of
-../squad/evaluation.csv / ../legalbench/evaluation.csv. Unlike those tasks,
+config_id) and writes one aggregated row per group to a CSV, like the evaluation
+CSVs of the other tasks. Unlike those tasks,
 this dataset has no separate generation-time wall-clock log (no run_time /
 init_time), so the CSV instead reports the per-record generation stats
 (tokens, forward_cnt, gen_time, speculative_acceptance_rate) that are already

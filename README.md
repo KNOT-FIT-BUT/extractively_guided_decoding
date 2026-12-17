@@ -19,14 +19,20 @@ The repository contains:
 
 ## Installation
 
-Python 3.12 or newer is required.
+Python 3.12 or newer is required. We use [uv](https://docs.astral.sh/uv/):
 
 ```bash
-git clone https://github.com/mdocekal/extractively_guided_decoding.git
+git clone https://github.com/KNOT-FIT-BUT/extractively_guided_decoding.git
 cd extractively_guided_decoding
-pip install -e .
-pip install -e ".[analysis]"  # optional: Stanza for the UniversalNER inflection analysis
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -e . --torch-backend=auto   # torch built for the CUDA version of your driver
+uv pip install -e ".[analysis]"            # optional: Stanza for the UniversalNER inflection analysis
 ```
+
+`--load_in_4bit` (used for the largest models) needs bitsandbytes, whose builds go up to CUDA 13.0. If your driver
+supports a newer CUDA, `--torch-backend=auto` installs a torch for it and 4-bit loading fails; install with
+`--torch-backend=cu130` instead (the CUDA version of the paper's experiments).
 
 ## Usage
 
@@ -70,6 +76,7 @@ output = model.generate(input_ids, logits_processor=LogitsProcessorList([process
                         max_new_tokens=32, eos_token_id=tokenizer.eos_token_id)
 answer = tokenizer.decode(output[0, input_ids.shape[1]:], skip_special_tokens=True)
 assert answer in source
+print(answer)
 ```
 
 For reasoning models, pass a `trigger` to `ExtractivelyGuidedLogitsProcessor` so that the constraint starts only
@@ -101,12 +108,20 @@ The main options are `--ext_dec` (use EGD), `--fix_misalignment` (the misalignme
 (greedy decoding instead of the model's generation configuration) and `--guidance` (the baseline that expresses the
 constraint as a grammar for the [guidance](https://github.com/guidance-ai/guidance) library).
 
+The experiments use FlashAttention 2 by default. Install `flash-attn` built for your torch version (building it
+needs the CUDA toolkit; see the
+[flash-attention installation guide](https://github.com/Dao-AILab/flash-attention#installation-and-features)), or
+pass `--disable_flash_attention` (also accepted by `run.py`) to use the default attention implementation of
+transformers, in which case the outputs can differ slightly. The experiments of the paper ran with torch 2.13.0
+(CUDA 13.0), flash-attn 2.8.3.post1, transformers 5.8.1, kernels 0.12.0 and guidance 0.3.1.
+
 `experiments/tasks/<task>/run.py` runs the whole grid of configurations for one model and writes the results to
 `experiments/tasks/<task>/results/` and a CSV with the metrics to standard output:
 
 ```bash
 cd experiments/tasks/squad
-./run.py Qwen/Qwen2.5-0.5B-Instruct > evaluation_Qwen2.5-0.5B-Instruct.csv
+mkdir -p evaluation_Qwen2.5-0.5B-Instruct
+./run.py Qwen/Qwen2.5-0.5B-Instruct > evaluation_Qwen2.5-0.5B-Instruct/all.csv
 ./run.py --help  # e.g., --from_configuration/--to_configuration to run a part of the grid
 ```
 
