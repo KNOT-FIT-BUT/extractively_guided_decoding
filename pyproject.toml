@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools >= 61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "extractivelyguideddecoding"
+dynamic = ["dependencies"]
+version = "1.1.4"
+requires-python = ">=3.12"
+authors = [
+  {name = "Martin Dočekal"},
+]
+description = "Package implementing Extractively Guided Decoding for language models. Package allows to evaluate EGD on several datasets."
+readme = "README.md"
+keywords = ["llm", "language models", "extractively guided decoding", "AI", "NLP", "decoding"]
+
+[project.optional-dependencies]
+# only for experiments/tasks/universalner/analyze/inflection_analysis.py
+analysis = ["stanza>=1.10"]
+
+[project.urls]
+Repository = "https://github.com/mdocekal/extractively_guided_decoding"
+
+[project.scripts]
+extractivelyguidedgeneration = "extractivelyguidedgeneration.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["extractivelyguidedgeneration*"]
+exclude = ["tests*"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

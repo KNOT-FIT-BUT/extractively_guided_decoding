@@ -1,0 +1,89 @@
+convertor:  # Convertor to batch file.
+  cls: ToOpenAIBatchFile  # name of class that is subclass of Convertor
+  config: # configuration for defined class
+    loader: # Loader for the data.
+      cls: JSONLLoader  # name of class that is subclass of Loader
+      config: # configuration for defined class
+        path_to: input.jsonl  # Generated sections to judge: one JSON object per line with id and summary (the generated section).
+        config: # Configuration name.
+        split: "train" # Split of the dataset.
+    id_format: "{{id}}"  # Format string for custom id. id is {model}_{config_number}_{record_number}.
+    model: QuantTrio/gemma-4-31B-it-AWQ # OpenAI model name.
+    temperature: 1.0
+    logprobs: false
+    max_completion_tokens: 16384
+    sample_assembler: # Sample assembler for API request.
+      cls: TextDatasetAssembler  # name of class that is subclass of APISampleAssembler
+      config: # configuration for defined class
+        id_fields: # List of additional dataset fields to use for sample ids
+          - "id"
+        input_template:
+          cls: MessagesTemplate
+          config:
+            messages:
+              - cls: OpenAIMessageBuilder
+                config:
+                  role: system
+                  content:  |-
+                    Role: You are an expert scientific reviewer fact-checking the "Related Work" section of academic papers.
+
+                    Task: Extract all factual statements from the provided "Related Work" section, verify them against the provided reference material (the rest of the paper and cited papers).
+                    
+                    Constraints:
+                    - KNOWLEDGE BOUNDARY: Base your decisions strictly and solely on the provided input text. Do not use external knowledge or training data.
+                    
+                    Definitions:
+                    - Factual Statement: An objective claim (typically one sentence or less) devoid of subjective opinion, capable of being verified against the reference material.
+                    
+                    Verification Categories (For your internal processing):
+                    1. "True": The statement is fully supported by the reference material AND the specific citation provided is correct.
+                    2. "True, but wrong citation": The statement is factually supported by the reference material, but the specific citation attached to it does not support it.
+                    3. "Unverifiable": The provided reference material does not contain enough information to prove the statement true or false.
+                    4. "False": The statement is directly contradicted by the reference material.
+                    
+                    Instructions:
+                    1. Systematically identify every factual statement in the "Related Work" section.
+                    2. Search for evidence in the reference material that can be used to classify each statement into one of the four Verification Categories. The evidence can only be directly quoted text from the reference material that supports or contradicts the statement.
+                    3. Write a rationale (maximum two sentences) explaining your final decision.
+                    4. Make a final classification for each statement into one of the four Verification Categories.
+                    
+                    Output Format:
+                    For each factual statement, output the following information in a structured format (e.g., JSON):
+                    {
+                      "statements": [
+                        {
+                          "text": "exact text of the factual statement extracted from the Related Work section",
+                          "evidence": [
+                            "direct quote from the reference material that supports or contradicts the statement"
+                          ],
+                          "rationale": "a brief explanation of the reasoning behind the classification",
+                          "classification": "one of the four Verification Categories (True, True but wrong citation, Unverifiable, False)"
+                        },
+                        ...
+                      ]
+                    }
+
+              - cls: OpenAIMessageBuilder
+                config:
+                  role: user
+                  content: |-
+                    Please review the following "Related Work" section and evaluate its factual statements against the provided reference materials.
+                    
+                    <reference_material_rest_of_paper>
+                    {{ target_paper | truncate(tokenizer_name="google/gemma-4-31B-it", number_of_tokens=30000, direction="right", backend="transformers") }}
+                    </reference_material_rest_of_paper>
+                    
+                    <reference_material_citations>
+                    {{ cited_papers | truncate(tokenizer_name="google/gemma-4-31B-it", number_of_tokens=150000, direction="right", backend="transformers") }}
+                    </reference_material_citations>
+
+                    <related_work>
+                    {{ summary }}
+                    </related_work>
+            
+
+        direct: # Name of jsonl field that contains the sample. In that case, the template is not used.
+    response_format: # Format of the response.
+    response_format_path: "output_format.py"
+
+

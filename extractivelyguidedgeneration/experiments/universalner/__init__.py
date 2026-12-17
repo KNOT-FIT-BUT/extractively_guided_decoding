@@ -1,0 +1,1 @@
+from .universalner import main

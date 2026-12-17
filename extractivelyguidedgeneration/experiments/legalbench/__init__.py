@@ -1,0 +1,1 @@
+from .legalbench import main

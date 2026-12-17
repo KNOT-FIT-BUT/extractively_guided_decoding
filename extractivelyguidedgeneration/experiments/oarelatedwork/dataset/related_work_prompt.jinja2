@@ -1,0 +1,35 @@
+Write the related work section for the paper described bellow and given references.
+
+Format instructions:
+    The related work section should have around {{ rw_words_count }} words.
+    Write paragraphs on separate lines.
+    Use in-text citations for references using following format: <cite>ID<sep>TITLE<sep>FIRST_AUTHOR</cite>.
+    {% if structured %}Use subsections for different topics. Every subsection has a title on a separate line with a # prefix.
+    For the first subsection, use ##, for the second, ###, etc.{% else %}Do not use subsections.{% endif %},
+
+# Title
+{{ title }}
+
+# Authors
+{{ authors | join(', ') if authors else 'Unknown' }}
+
+# Year
+{{ year }}
+
+# Abstract
+{{ abstract }}
+
+# Paper Body Context
+{{ hierarchy }}
+
+# Papers Referenced in Related Work Section
+{% if referenced %}
+{% for ref in referenced %}
+## Reference: {{ ref.title }}
+Id: {{ ref.id }}
+Authors: {{ ref.authors | join(', ') if ref.authors else 'Unknown' }}
+Year: {{ ref.year }}
+Context:
+{{ ref.hierarchy }}
+{% endfor %}
+{% endif %}

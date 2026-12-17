@@ -1,0 +1,41 @@
+convertor:  # Convertor to batch file.
+  cls: ToOpenAIBatchFile  # name of class that is subclass of Convertor
+  config: # configuration for defined class
+    loader:  # Loader for the data.
+      cls: HFLoader  # name of class that is subclass of Loader
+      config: # configuration for defined class
+        path_to: mdocekal/FACTS-grounding-public # Path to the data.
+        config: examples # Configuration name.
+        split: public # Split of the dataset.
+        load_from_disk: false
+    method: POST # HTTP method for the request
+    url: /v1/chat/completions # URL for the request
+    id_format: "{{index}}" # Format string for custom id. You can use fields {{index}} and fields provided by the sample assembler.
+    model: openai/gpt-oss-20b # OpenAI model name.
+    temperature: 1.0 # Temperature of the model.
+    logprobs: false # Whether to return log probabilities of the output tokens or not. If true, returns the log probabilities of each output token returned in the content of message.
+    max_completion_tokens: 16384 # Maximum number of tokens generated.
+    sample_assembler: # Sample assembler for API request.
+      cls: TextDatasetAssembler  # name of class that is subclass of APISampleAssembler
+      config: # configuration for defined class
+        id_fields: # List of additional dataset fields to use for sample ids.
+        input_template:
+          cls: MessagesTemplate
+          config:
+            messages:
+              - cls: OpenAIMessageBuilder
+                config:
+                  role: system
+                  content: "{{ system_instruction }}"
+
+              - cls: OpenAIMessageBuilder
+                config:
+                  role: user
+                  content: |-
+                    {{ user_request }}
+
+                    Context document:
+                    {{ context_document }}
+        direct: # Name of jsonl field that contains the sample. In that case, the template is not used.
+    response_format: # Format of the response.
+    response_format_path: # If set, the format will be loaded from this path. It must point to a python file with a RESPONSE_FORMAT variable containing subclass of pydantic BaseModel. This has precedence over format.
