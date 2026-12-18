@@ -10,7 +10,8 @@ vocabulary. Every tokenization of every substring is therefore allowed, includin
 between tokens of the source's own tokenization. Without this *misalignment fix*, the model can produce only
 substrings that start and end on token boundaries of the source and are tokenized in the same way as the source.
 
-The repository contains:
+This is the code for the paper [Copying Verbatim Is Not Trivial: Token Misalignment in Substring-Constrained
+Decoding](https://arxiv.org/abs/2612.28536). The repository contains:
 
 - the `extractivelyguidedgeneration` package with the implementation,
 - the experiments on SQuAD, LegalBench, UniversalNER, FACTS Grounding, OARelatedWork and OARelatedWork-anchors,
@@ -150,6 +151,20 @@ describes the FACTS Grounding judging step by step.
 
 ```bash
 python -m unittest discover -s tests -t .
+```
+
+## Citation
+
+```bibtex
+@misc{docekal2026copyingverbatimtrivialtoken,
+      title={Copying Verbatim Is Not Trivial: Token Misalignment in Substring-Constrained Decoding}, 
+      author={Martin Docekal and Martin Fajcik and Pavel Smrz},
+      year={2026},
+      eprint={2612.28536},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.28536}, 
+}
 ```
 
 ## License
